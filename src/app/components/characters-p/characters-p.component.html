@@ -1,0 +1,15 @@
+<h1>Personajes de Rick and Morty</h1>
+
+<ul>
+  @for (char of characters(); track char.id) {
+    <li (click)="selectCharacter(char)" class="list-names">
+      <span appUppercase>{{ char.name }}</span> - {{ char.species }} - {{ char.gender }}
+    </li>
+  }
+</ul>
+
+<hr>
+
+@if (selectedCharacter()) {
+  <app-characters-h [character]="selectedCharacter()!"></app-characters-h>
+}
