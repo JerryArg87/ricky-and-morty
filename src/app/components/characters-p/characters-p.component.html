@@ -1,15 +1,24 @@
-<h1>Personajes de Rick and Morty</h1>
+<h1 class="title">Personajes de Rick and Morty</h1>
 
-<ul>
-  @for (char of characters(); track char.id) {
-    <li (click)="selectCharacter(char)" class="list-names">
-      <span appUppercase>{{ char.name }}</span> - {{ char.species }} - {{ char.gender }}
-    </li>
-  }
-</ul>
+<div class="layout-container">
+  <!-- Lista lado izquierdo -->
+  <div class="left-panel">
+    @for (char of characters(); track char.id) {
+      <mat-card class="character-card" (click)="selectCharacter(char)" [class.selected]="char.id === selectedCharacter()?.id">
+        <mat-card-content>
+          <span appUppercase>{{ char.name }}</span><br>
+          <small>{{ char.species }} - {{ char.gender }}</small>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
 
-<hr>
-
-@if (selectedCharacter()) {
-  <app-characters-h [character]="selectedCharacter()!"></app-characters-h>
-}
+  <!-- Detalle lado derecho -->
+  <div class="right-panel">
+    @if (selectedCharacter()) {
+      <app-characters-h [character]="selectedCharacter()!"></app-characters-h>
+    } @else {
+      <p class="no-selection">Selecciona un personaje para ver su detalle.</p>
+    }
+  </div>
+</div>

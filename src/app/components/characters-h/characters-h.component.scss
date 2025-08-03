@@ -1,0 +1,15 @@
+.character-detail-card {
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
+
+  img {
+    border-radius: 8px;
+  }
+
+  mat-card-title {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+  }
+}
