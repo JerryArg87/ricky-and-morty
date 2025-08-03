@@ -1,16 +1,15 @@
-import { Component, signal, effect } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { UppercaseDirective } from '../../directives/uppercase.directive';
 import { CharactersHComponent } from '../characters-h/characters-h.component';
 import { RickServiceService } from '../../services/rick-service.service';
 import { Character } from '../../models/character.model';
-
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-characters-p',
   standalone: true,
-  imports: [CommonModule, UppercaseDirective, CharactersHComponent],
+  imports: [CommonModule, UppercaseDirective, CharactersHComponent, MatCardModule],
   templateUrl: './characters-p.component.html',
   styleUrls: ['./characters-p.component.scss']
 })
